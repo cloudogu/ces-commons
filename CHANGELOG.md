@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - [#48] Fix certificate generation for FQDNs longer than 64 characters 
   - by omitting the CN
+  - by omitting O and OU if the domain is longer than 64 characters
   - the FQDN remains in the SAN
   - openssl errors are now printed instead of discarded
 

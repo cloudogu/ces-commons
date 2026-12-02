@@ -24,6 +24,7 @@ setup() {
 }
 
 @test "ssl.conf.tpl renders no CN if it is empty (server certificate)" {
+  # shellcheck disable=SC2034 # read by render_template via eval
   CN=""
 
   run render_template "${TEMPLATE}"
@@ -38,4 +39,25 @@ setup() {
 
   assert_success
   assert_line --regexp "^commonName[[:space:]]+= optional$"
+}
+
+@test "ssl.conf.tpl renders O and OU if the domain is set" {
+  DOMAIN="ces.example.com"
+
+  run render_template "${TEMPLATE}"
+
+  assert_success
+  assert_line "O = ces.example.com"
+  assert_line "OU = ces.example.com"
+}
+
+@test "ssl.conf.tpl renders no O and OU if the domain is empty" {
+  # shellcheck disable=SC2034 # read by render_template via eval
+  DOMAIN=""
+
+  run render_template "${TEMPLATE}"
+
+  assert_success
+  refute_line --regexp "^O ?="
+  refute_line --regexp "^OU ?="
 }

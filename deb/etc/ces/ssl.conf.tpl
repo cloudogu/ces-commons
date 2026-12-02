@@ -131,8 +131,8 @@ prompt = no
 C = DE
 ST = Lower Saxony
 L = Brunswick
-O = ${DOMAIN}
-OU = ${DOMAIN}
+${DOMAIN:+O = ${DOMAIN}}
+${DOMAIN:+OU = ${DOMAIN}}
 ${CN:+CN = ${CN}}
 
 

@@ -12,6 +12,12 @@ export PATH
 # variables
 # shellcheck disable=SC2034
 DOMAIN=$(get_domain)
+# O and OU are limited to 64 characters (RFC 5280), so the domain is omitted from the subject if it is longer.
+# This can happen if no domain is configured and get_domain falls back to a long FQDN.
+if [[ ${#DOMAIN} -gt 64 ]]; then
+  echo "domain ${DOMAIN} is longer than 64 characters, omitting O and OU from the certificate subject"
+  DOMAIN=""
+fi
 FQDN=$(get_fqdn)
 IPS=$(get_ips)
 PRIMARY_IP=$(get_ip)
