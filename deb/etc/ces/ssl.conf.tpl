@@ -98,7 +98,7 @@ stateOrProvinceName	= optional
 localityName		= optional
 organizationName	= optional
 organizationalUnitName	= optional
-commonName		= supplied
+commonName		= optional
 emailAddress		= optional
 
 ####################################################################
@@ -131,9 +131,9 @@ prompt = no
 C = DE
 ST = Lower Saxony
 L = Brunswick
-O = ${DOMAIN}
-OU = ${DOMAIN}
-CN = ${CN}
+${DOMAIN:+O = ${DOMAIN}}
+${DOMAIN:+OU = ${DOMAIN}}
+${CN:+CN = ${CN}}
 
 
 [ req_attributes ]
