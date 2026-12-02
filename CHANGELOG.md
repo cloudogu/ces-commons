@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v1.4.2] - 2026-12-02
+
 ### Fixed
 - [#48] Fix certificate generation for FQDNs longer than 64 characters 
   - by omitting the CN
